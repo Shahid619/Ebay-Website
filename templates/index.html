@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+
+{% block title %} Home Page {% endblock %}
+
+{% block body %}
+
+<nav>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Signup</a>
+    {% endif %}
+
+
+    <a href="{% url 'listing' %}">All items</a>
+</nav>
+
+
+
+<h1>Welcome to home page of Ebay</h1>
+
+
+
+{% endblock %}

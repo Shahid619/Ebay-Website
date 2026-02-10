@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+<a href="{% url 'index' %}">Visit home page</a><br>
+
+<p>already have account</p>
+<a href="{% url 'login' %}">Login here</a><br>
+
+<h2>Create Account</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sign Up</button>
+</form>
+
+
+
+
+{% endblock %}

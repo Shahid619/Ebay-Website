@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<a href="{% url 'index' %}">home page</a>
+<h1>{{ item|title }}</h1>
+
+<p>Welcome to the {{ item|title }} category.</p>
+
+<a href="{% url 'listing' %}">← Back to all items</a>
+
+
+{% endblock %}
